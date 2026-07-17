@@ -15,22 +15,21 @@ function startTimer(hrs, min, sec) {
     return display;
   }
     function updateTimer() {
-        if (timeInSec === total / 2) {
-            alert("Half time");
-            timeInSec--
+        if ((Math.floor(timeInSec) === Math.floor(total / 2))) {
+            refs.messageEl.textContent = "Half of the time has past!";        
         }
     if (timeInSec > 0) {
       timeInSec--;
       refs.timerEl.textContent = formatTime(timeInSec);
     } else {
       clearInterval(timeInterval);
-      messageEl.textContent = "Time is over";
+      refs.messageEl.textContent = "Time is over";
     }
   }
   refs.timerEl.textContent = formatTime(timeInSec);
   const timeInterval = setInterval(updateTimer, 1000);
 }
-startTimer(0, 0, 10);
+startTimer(0, 0, 30);
 
 
 
